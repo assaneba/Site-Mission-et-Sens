@@ -1,0 +1,126 @@
+:root {
+  --bleu: #3D4985;        /* Bleu Français — couleur dominante (75 %) */
+  --bleu-fonce: #2f3968;
+  --peche: #FCCBB9;       /* Duvet de pêche — accents (25 %) */
+  --peche-clair: #fdeee8;
+  --titre: "Urbanist", system-ui, sans-serif;
+  --texte: "Open Sans", Calibri, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--texte);
+  color: var(--bleu);
+  background: #fff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--titre); line-height: 1.15; margin: 0 0 .6em; }
+
+/* Bandeau maintenance */
+.notice {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .7rem 1rem;
+  background: var(--peche);
+  color: var(--bleu);
+  font-family: var(--titre); font-weight: 700; font-size: .95rem;
+  text-align: center;
+}
+.notice__dot {
+  flex: none; width: .55rem; height: .55rem; border-radius: 50%;
+  background: var(--bleu);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--bleu);
+  color: #fff;
+  min-height: 82vh;
+  display: grid; place-items: center;
+  padding: 4rem 1.5rem 5rem;
+  text-align: center;
+}
+.hero__swirl {
+  position: absolute; inset: -30%;
+  background:
+    radial-gradient(closest-side, rgba(252,203,185,.30), transparent 70%) 85% 15% / 55% 55% no-repeat,
+    radial-gradient(closest-side, rgba(252,203,185,.16), transparent 70%) 10% 90% / 60% 60% no-repeat;
+  pointer-events: none;
+}
+.hero__inner { position: relative; max-width: 44rem; }
+.hero__logo { width: clamp(170px, 26vw, 260px); margin: 0 auto 2.5rem; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+.hero__lead { font-size: clamp(1rem, 2vw, 1.2rem); opacity: .92; margin: 0 auto 2.2rem; max-width: 36rem; }
+
+.btn {
+  display: inline-block;
+  padding: .9rem 1.8rem;
+  border-radius: 999px;
+  background: var(--peche); color: var(--bleu);
+  font-family: var(--titre); font-weight: 700; font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn--dark { background: var(--bleu); color: #fff; }
+.btn--dark:focus-visible { outline-color: var(--bleu); }
+
+main { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* À propos */
+.about {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center;
+  padding: 5.5rem 0 4rem;
+}
+.about h2, .contact h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; }
+.about p { font-size: 1.07rem; color: #3a4170; }
+.about__icon { width: min(100%, 260px); justify-self: center; }
+
+/* Volets */
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: 5rem; }
+.pillar {
+  background: var(--peche-clair);
+  border-left: 6px solid var(--peche);
+  border-radius: 18px;
+  padding: 2rem 2rem 1.6rem;
+}
+.pillar h3 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; }
+.pillar p { margin: 0; color: #3a4170; }
+
+/* Contact */
+.contact {
+  text-align: center;
+  padding: 4rem 1.5rem 5.5rem;
+  border-top: 1px solid var(--peche);
+}
+.contact p { margin: 0 0 1.8rem; color: #3a4170; }
+
+/* Footer */
+.footer {
+  background: var(--bleu-fonce); color: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: .8rem;
+  padding: 2.5rem 1.5rem;
+  font-size: .9rem;
+}
+.footer p { margin: 0; opacity: .8; }
+
+@media (max-width: 720px) {
+  .about { grid-template-columns: 1fr; text-align: center; padding-top: 4rem; }
+  .about__icon { grid-row: 1; width: 160px; }
+  .pillars { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice__dot { animation: none; }
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
